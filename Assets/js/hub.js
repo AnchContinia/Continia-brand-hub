@@ -8,14 +8,15 @@
   /* ---------- guide figures ----------
      <figure class="popup" data-p="14" data-cap="Caption"></figure>
      renders page 14 of the brand guide as a framed image with a caption. */
-  $$("figure.popup[data-p]").forEach(function (fig) {
+  $$("figure.popup[data-p], figure.popup[data-src]").forEach(function (fig) {
     var p = fig.getAttribute("data-p");
     var num = ("0" + p).slice(-2);
     var cap = fig.getAttribute("data-cap") || "";
-    var src = "Assets/guide/p" + num + ".webp";
+    var src = fig.getAttribute("data-src") || "Assets/guide/p" + num + ".webp";
+    var w = fig.getAttribute("data-w") || "1600", h = fig.getAttribute("data-h") || "901";
     fig.innerHTML =
       '<button type="button" class="zoom" aria-label="Enlarge: ' + cap.replace(/"/g, "&quot;") + '">' +
-      '<img src="' + src + '" alt="' + cap.replace(/"/g, "&quot;") + '" loading="lazy" decoding="async" width="1600" height="901"></button>' +
+      '<img src="' + src + '" alt="' + cap.replace(/"/g, "&quot;") + '" loading="lazy" decoding="async" width="' + w + '" height="' + h + '"></button>' +
       "<figcaption>" + cap + "</figcaption>";
   });
 

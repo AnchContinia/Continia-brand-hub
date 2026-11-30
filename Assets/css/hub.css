@@ -531,6 +531,7 @@ p { margin: 0; }
   position: relative;
   overflow: hidden;
 }
+.ui-demo__cap { margin-top: 12px; padding: 0 4px; font-size: var(--fs-sm); color: var(--color-body); }
 .ui-window { background: var(--c-white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); }
 .ui-window .popup__bar { padding: 9px 14px; }
 .ui-window__body { padding: 26px; display: grid; gap: 10px; }
