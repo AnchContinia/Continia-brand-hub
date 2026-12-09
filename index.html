@@ -12,7 +12,7 @@
 <link rel="preload" href="Assets/fonts/AllianceNo2-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="Assets/fonts/AllianceNo2-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <script>try{var t=localStorage.getItem("hub-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<link rel="stylesheet" href="Assets/css/hub.css?v=202612091115">
+<link rel="stylesheet" href="Assets/css/hub.css?v=202612091154">
 <script src="https://kit.fontawesome.com/c11880975e.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -961,10 +961,39 @@
             </tbody>
           </table>
         </div>
-        <div class="figs figs--3">
-          <figure class="popup" data-p="58" data-cap="LinkedIn posts, 1080 × 1080"></figure>
-          <figure class="popup" data-p="59" data-cap="Newsletter image, 1200 × 600"></figure>
-          <figure class="popup" data-p="60" data-cap="Carousel, 1080 × 1080"></figure>
+        <h4 class="sub">LinkedIn posts</h4>
+        <div class="figs figs--2">
+          <figure class="popup" data-src="Assets/images/linkedin-whats-new-webinar-dc.webp" data-w="1200" data-h="1200" data-cap="LinkedIn post, Document Capture webinar"></figure>
+          <figure class="popup" data-src="Assets/images/linkedin-whats-new-webinar-em.webp" data-w="1200" data-h="1200" data-cap="LinkedIn post, Expense Management webinar"></figure>
+        </div>
+
+        <h4 class="sub">Newsletter image</h4>
+        <div class="figs figs--newsletter">
+          <figure class="popup" data-src="Assets/images/newsletter-follow-ups.webp" data-w="1600" data-h="800" data-cap="Newsletter image, 1200 × 600"></figure>
+        </div>
+
+        <h4 class="sub">Carousel</h4>
+        <div class="carousel-row">
+          <div class="carousel" data-cap="LinkedIn job carousel">
+            <div class="carousel__frame">
+              <div class="carousel__track" tabindex="0" aria-label="Job carousel, 7 slides">
+              <button type="button" class="carousel__slide" aria-label="Open slide 1 of 7 full size"><img src="Assets/images/carousel-job-2026/01.webp" alt="Job carousel, slide 1 of 7" width="1080" height="1080" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 2 of 7 full size"><img src="Assets/images/carousel-job-2026/02.webp" alt="Job carousel, slide 2 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 3 of 7 full size"><img src="Assets/images/carousel-job-2026/03.webp" alt="Job carousel, slide 3 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 4 of 7 full size"><img src="Assets/images/carousel-job-2026/04.webp" alt="Job carousel, slide 4 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 5 of 7 full size"><img src="Assets/images/carousel-job-2026/05.webp" alt="Job carousel, slide 5 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 6 of 7 full size"><img src="Assets/images/carousel-job-2026/06.webp" alt="Job carousel, slide 6 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="carousel__slide" aria-label="Open slide 7 of 7 full size"><img src="Assets/images/carousel-job-2026/07.webp" alt="Job carousel, slide 7 of 7" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              </div>
+              <button type="button" class="carousel__nav carousel__nav--prev" aria-label="Previous slide"><i class="fa-light fa-arrow-left" aria-hidden="true"></i></button>
+              <button type="button" class="carousel__nav carousel__nav--next" aria-label="Next slide"><i class="fa-light fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="carousel__bar"><span class="carousel__count" aria-live="polite">1 / 7</span><div class="carousel__dots"></div></div>
+          </div>
+          <div class="carousel-row__text">
+            <p>Every slide is 1080 × 1080 px. Open on a hook, give each point its own slide, and close with a clear call to action.</p>
+            <p>Swipe or use the arrows to flip through the example. Click a slide to see it full size, and use the arrow keys to move between slides.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1000,8 +1029,8 @@
         <h3>YouTube thumbnails</h3>
         <p>Thumbnails are 1920 × 1080 px. There are two styles: one for the “What’s New” videos for each solution, and one for a single function in a solution.</p>
         <div class="figs figs--2">
-          <figure class="popup" data-p="63" data-cap="“What’s New” thumbnail"></figure>
-          <figure class="popup" data-p="64" data-cap="Single-function thumbnail"></figure>
+          <figure class="popup" data-src="Assets/images/thumb-whats-new-em.webp" data-w="1600" data-h="900" data-cap="“What’s New” thumbnail, Expense Management 2026 R2"></figure>
+          <figure class="popup" data-src="Assets/images/thumb-single-function-finance.webp" data-w="1600" data-h="900" data-cap="Single-function thumbnail, Finance in 60 seconds"></figure>
         </div>
       </div>
 
@@ -1053,10 +1082,12 @@
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
   <button class="lightbox__close" type="button" aria-label="Close"><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image"><i class="fa-light fa-arrow-left" aria-hidden="true"></i></button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image"><i class="fa-light fa-arrow-right" aria-hidden="true"></i></button>
   <p></p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="Assets/js/hub.js?v=202612091115"></script>
+<script src="Assets/js/hub.js?v=202612091154"></script>
 </body>
 </html>

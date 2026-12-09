@@ -2,3 +2,7 @@
 
 # raw print-file source folder (shipped as continia-logos-print.zip)
 Assets/logos/Continia logos print_2026/
+
+# source files the hub ships as webp
+Assets/images/*.jpg
+Assets/images/*.pdf

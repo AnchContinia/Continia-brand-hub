@@ -193,23 +193,101 @@
     }
   });
 
-  /* ---------- lightbox ---------- */
+  /* ---------- lightbox ----------
+     One image from a framed figure, or a gallery (the carousel) with
+     previous / next buttons and the arrow keys. */
+  var openBox = null;
   var box = $("#lightbox");
   if (box && typeof box.showModal === "function") {
     var boxImg = document.createElement("img"), boxCap = $("p", box);
     box.insertBefore(boxImg, boxCap);
+    var items = [], idx = 0, onMove = null;
+    var showItem = function (i) {
+      idx = (i + items.length) % items.length;
+      var it = items[idx];
+      boxImg.src = it.src;
+      boxImg.alt = it.alt;
+      boxCap.textContent = it.cap + (items.length > 1 ? " · " + (idx + 1) + " / " + items.length : "");
+      if (onMove) onMove(idx);
+    };
+    openBox = function (list, i, cb) {
+      items = list;
+      onMove = cb || null;
+      box.classList.toggle("is-gallery", list.length > 1);
+      showItem(i || 0);
+      if (!box.open) box.showModal();
+    };
     document.addEventListener("click", function (e) {
       var z = e.target.closest("button.zoom");
       if (!z) return;
       var img = $("img", z);
-      boxImg.src = img.currentSrc || img.src;
-      boxImg.alt = img.alt;
       var fc = z.parentNode.querySelector("figcaption");
-      boxCap.textContent = fc ? fc.textContent : "";
-      box.showModal();
+      openBox([{ src: img.currentSrc || img.src, alt: img.alt, cap: fc ? fc.textContent : "" }], 0);
+    });
+    $(".lightbox__nav--prev", box).addEventListener("click", function () { showItem(idx - 1); });
+    $(".lightbox__nav--next", box).addEventListener("click", function () { showItem(idx + 1); });
+    box.addEventListener("keydown", function (e) {
+      if (items.length < 2) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); showItem(idx - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); showItem(idx + 1); }
     });
     box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".lightbox__close")) box.close(); });
   }
+
+  /* ---------- carousel ----------
+     A scroll-snap track (swipe works natively), arrows and dots that
+     follow it, and a click that opens the slides as a lightbox gallery. */
+  $$(".carousel").forEach(function (c) {
+    var track = $(".carousel__track", c);
+    var slides = $$(".carousel__slide", c);
+    var prev = $(".carousel__nav--prev", c), next = $(".carousel__nav--next", c);
+    var count = $(".carousel__count", c), dotsWrap = $(".carousel__dots", c);
+    var cap = c.getAttribute("data-cap") || "";
+    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0;
+    var dots = slides.map(function (s, i) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "carousel__dot";
+      d.setAttribute("aria-label", "Go to slide " + (i + 1));
+      d.addEventListener("click", function () { go(i); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+    function mark(i) {
+      cur = i;
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+      count.textContent = (i + 1) + " / " + slides.length;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+      mark(i);
+    }
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    });
+    var settle;
+    track.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 80);
+    });
+    var list = slides.map(function (s) {
+      var img = $("img", s);
+      return { src: img.getAttribute("src"), alt: img.alt, cap: cap };
+    });
+    slides.forEach(function (s, i) {
+      s.addEventListener("click", function () {
+        if (openBox) openBox(list, i, function (k) { go(k); });
+      });
+    });
+    mark(0);
+  });
 
   /* ---------- cloud videos ---------- */
   // Hero and contact banner share the clouds clip. Each plays only while on
