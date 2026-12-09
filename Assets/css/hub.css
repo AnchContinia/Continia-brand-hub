@@ -588,7 +588,7 @@ p { margin: 0; }
 .tint p span { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .tint:hover { box-shadow: inset 0 0 0 1px var(--c-tech-blue-50), var(--shadow-sm); }
 
-.gradients { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.gradients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .gradient { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
 .gradient div { height: 120px; }
 .gradient p { padding: 10px 14px 12px; font-size: var(--fs-sm); font-weight: 600; color: var(--color-heading); }
@@ -619,6 +619,7 @@ p { margin: 0; }
 /* icon tile: 48x48, 12px radius, solid primary, white icon */
 .icon-tile { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--c-tech-blue); color: var(--c-white); font-size: 20px; line-height: 1; }
 .icon-tile--brand { background: rgba(255, 255, 255, 0.12); }
+.icon-tile--white { background: var(--c-white); color: var(--c-tech-blue); }
 .icon-cell { font: inherit; cursor: copy; transition: border-color 160ms var(--ease-standard), box-shadow 160ms var(--ease-standard); }
 .icon-cell:hover { border-color: var(--c-tech-blue-50); box-shadow: var(--shadow-sm); }
 .icon-cell .icon-dc { transform: scale(1.18); }
@@ -815,7 +816,7 @@ h4.sub { font-size: 1.0625rem; margin: 40px 0 0; }
 .placement__stage--grad { background: var(--grad-brand); border: 0; }
 .placement p { display: flex; gap: 8px; font-size: 0.8125rem; color: var(--color-body); line-height: 1.4; }
 .placement p .mark { font-size: 16px; width: 18px; }
-.bad-quarter { width: 84px; height: 84px; border-top-left-radius: 100%; background: var(--c-light-blue); display: grid; place-items: end; padding: 0 14px 12px 0; font-size: 1.5rem; justify-self: end; align-self: end; }
+.corner-quarter { width: 84px; height: 84px; border-top-left-radius: 100%; background: var(--c-light-blue); display: grid; place-items: end; padding: 0 14px 12px 0; font-size: 1.5rem; justify-self: end; align-self: end; }
 .check-demo { margin: 0; padding: 22px 24px; }
 .check-demo i { color: var(--color-heading); margin-top: 4px; width: 16px; }
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
