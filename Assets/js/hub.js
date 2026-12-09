@@ -241,7 +241,7 @@
     var track = $(".carousel__track", c);
     var slides = $$(".carousel__slide", c);
     var prev = $(".carousel__nav--prev", c), next = $(".carousel__nav--next", c);
-    var count = $(".carousel__count", c), dotsWrap = $(".carousel__dots", c);
+    var count = $(".carousel__count", c.closest(".carousel-row") || c), dotsWrap = $(".carousel__dots", c);
     var cap = c.getAttribute("data-cap") || "";
     var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var cur = 0;
