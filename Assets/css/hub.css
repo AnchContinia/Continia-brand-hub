@@ -244,6 +244,10 @@ p { margin: 0; }
 }
 .note > i { flex: none; font-size: 20px; line-height: 1; margin-top: 2px; color: var(--color-heading); width: 22px; text-align: center; }
 .note a { font-weight: 600; }
+.note--terms { max-width: none; margin-top: 16px; }
+.note--terms strong { display: block; color: var(--color-heading); margin-bottom: 6px; }
+.note--terms ul { margin: 0; padding-left: 18px; list-style: disc; }
+.note--terms li + li { margin-top: 4px; }
 
 /* ---------- hero ---------- */
 .hero {
