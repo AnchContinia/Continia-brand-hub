@@ -938,3 +938,16 @@ h4.sub { font-size: 1.0625rem; margin: 40px 0 0; }
 :root[data-theme="dark"] .mark--no { color: #ff7a8a; }
 :root[data-theme="dark"] .mark--yes { color: #8fd0bd; }
 :root[data-theme="dark"] .code { background: #00071a; box-shadow: inset 0 0 0 1px var(--color-border); }
+
+/* ---------- Claude Design chapter ---------- */
+.steps { list-style: none; counter-reset: step; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; max-width: 760px; }
+.steps li { counter-increment: step; display: flex; gap: 14px; align-items: flex-start; font-size: 0.9375rem; color: var(--color-body); }
+.steps li::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-innovation-blue); color: var(--c-tech-blue); font-weight: 700; font-size: 0.8125rem; margin-top: -3px; }
+.steps strong, .do-list strong { color: var(--color-heading); }
+.cd-way { display: flex; flex-direction: column; gap: 20px; }
+.cd-way .card { flex: 1; }
+.vid { margin: 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--c-tech-blue); border-radius: var(--radius-lg); background: var(--c-tech-blue); }
+.vid figcaption { padding: 12px 4px 0; font-size: var(--fs-sm); color: var(--color-body); }
+.specs--prompt td:first-child { white-space: nowrap; width: 24%; }
+#claude-design .do-list .mark:not(.mark--yes):not(.mark--no) { color: var(--color-heading); }
