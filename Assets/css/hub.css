@@ -947,7 +947,11 @@ h4.sub { font-size: 1.0625rem; margin: 40px 0 0; }
 .cd-way { display: flex; flex-direction: column; gap: 20px; }
 .cd-way .card { flex: 1; }
 .vid { margin: 0; }
-.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--c-tech-blue); border-radius: var(--radius-lg); background: var(--c-tech-blue); }
+/* The clips have a ~5% blue margin left and right. Inline, a narrower box
+   with object-fit: cover crops it away; fullscreen shows the whole frame. */
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 1434 / 899; object-fit: cover; object-position: center; border: 2px solid var(--c-tech-blue); border-radius: var(--radius-lg); background: var(--c-tech-blue); }
+.vid video:fullscreen { aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; }
+.vid video:-webkit-full-screen { aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; }
 .vid figcaption { padding: 12px 4px 0; font-size: var(--fs-sm); color: var(--color-body); }
 .specs--prompt td:first-child { white-space: nowrap; width: 24%; }
 #claude-design .do-list .mark:not(.mark--yes):not(.mark--no) { color: var(--color-heading); }
